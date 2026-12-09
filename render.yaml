@@ -1,12 +1,18 @@
 services:
   - type: web
     name: SIFON-RD-Fiscalizacion-de-Nominas
-    env: python
+    runtime: python
     plan: free
+    region: oregon
+    autoDeploy: true
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn backend:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: AI_MODE
+        value: FREE_NO_KEY
       - key: GEMINI_API_KEY
         sync: false
       - key: GITHUB_TOKEN
